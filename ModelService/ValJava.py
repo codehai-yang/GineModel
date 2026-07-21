@@ -10,13 +10,14 @@ import argparse
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 # 加载模型
-model = gineModel.CostModelV2()
 model_path = os.path.join(config.MODEL_SAVE)
+state = torch.load(model_path, map_location='cpu')
+saved_hidden_dim = state['input_proj.weight'].shape[0]  # 从权重读取：128
+model = gineModel.CostModelV2(hidden_dim=saved_hidden_dim)  # 用 128 创建
 print(f'正在加载模型: {model_path}')
 
 # 加载前先检查维度是否匹配
 try:
-    state = torch.load(model_path, map_location='cpu')
     if 'input_proj.weight' in state:
         saved_dim = state['input_proj.weight'].shape[1]
         expected_dim = config.NODE_FEAT_DIM

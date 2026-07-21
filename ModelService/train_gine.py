@@ -1,6 +1,7 @@
 import os
 import logging
 import sys
+from datetime import datetime
 class OutputRedirector:
     def __init__(self, logger, level=logging.INFO):
         self.logger = logger
@@ -272,7 +273,8 @@ def train(args):
     # ===== 第五步：保存预测结果到 Excel =====
     print('\n保存预测结果到 Excel...')
     model_dir = os.path.dirname(model_save)
-    excel_path = os.path.join(model_dir, 'test_predictions.xlsx')
+    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    excel_path = os.path.join(model_dir, f'test_predictions_{timestamp}.xlsx')
     trainAndEval.evaluate_and_save_results(
         model, test_loader, excel_path, device, 20000,
         hyperparams={
