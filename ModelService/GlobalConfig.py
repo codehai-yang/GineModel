@@ -54,7 +54,7 @@ if DATA_OUTPUT_DIR:
     LOG_DIR = os.path.join(DATA_OUTPUT_DIR, 'logs')
 else:
     # MODEL_SAVE = '/app/pt/best_model.pt'
-    MODEL_SAVE = r'F:\office\pythonProjects\GINEModel\Pt\best_model.pt'
+    MODEL_SAVE = r'F:\office\pythonProjects\GINEModel\Pt\best_model (1).pt'
     LOG_DIR = '/app/logs'
 
 os.makedirs(os.path.dirname(MODEL_SAVE), exist_ok=True)
